@@ -5,7 +5,7 @@ shells=('/bin/sh' '/bin/dash' '/bin/bash' '/bin/ash' '/bin/ksh' '/bin/zsh' '/usr
 
 check_opts=('' '-r' '-v' '-D' '-S')
 
-shc=${1-shc}
+eshc=${1-eshc}
 
 txtred='\e[0;31m' # Red
 txtgrn='\e[0;32m' # Green
@@ -23,17 +23,17 @@ for shell in ${shells[@]}; do
         echo '#!'"$shell
         echo 'Hello World fp:'\$1 sp:\$2
         " > "$tmpf"
-        "$shc" $opt -f "$tmpf" -o "$tmpd/a.out"
+        "$eshc" $opt -f "$tmpf" -o "$tmpd/a.out"
         out=$("$tmpd/a.out" first second)
         #~ echo "  Output: $out"
         if [[ "$out" = 'Hello World fp:first sp:second' ]]; then
             echo    "===================================================="
-            echo -e "=== $shell [with shc $opt]: ${txtgrn}PASSED${txtrst}"
+            echo -e "=== $shell [with eshc $opt]: ${txtgrn}PASSED${txtrst}"
             echo    "===================================================="
             ((pc++))
         else
             echo    "===================================================="
-            echo -e "=== $shell [with shc $opt]: ${txtred}FAILED${txtrst}"
+            echo -e "=== $shell [with eshc $opt]: ${txtred}FAILED${txtrst}"
             echo    "===================================================="
             stat=1
             ((fc++))

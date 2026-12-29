@@ -1,7 +1,7 @@
 /* Exercise the real reader with controlled sysconf results. */
-#define main shc_main
+#define main eshc_main
 #define sysconf test_sysconf
-#include "../src/shc.c"
+#include "../src/eshc.c"
 #undef sysconf
 #undef main
 #include <limits.h>
