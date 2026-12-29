@@ -25,10 +25,10 @@
 
 static const char my_name[] = "eshc";
 static const char version[] = "Version 1.0.0 (based on shc 4.0.3)";
-static const char subject[] = "Enhanced Shell Script Compiler";
+static const char subject[] = "Enhanced Hardened Shell Script Compiler";
 static const char cpright[] = "GNU GPL Version 3";
 static const struct { const char * f, * s, * e; }
-	provider = { "TunGW", "Technology (based on Md Jahidul Hamid / shc)", "<support@tungw.com>" };
+	provider = { "koffman1101", "(2026)", "<ndujun@gmail.com>" };
          
 
 /* 
@@ -76,7 +76,7 @@ static const char * abstract[] = {
 0};
 
 static const char usage[] = 
-"Usage: shc [-e date] [-m addr] [-i iopt] [-x cmnd] [-l lopt] [-o outfile] [-rvDSUHCABh] -f script";
+"Usage: eshc [-e date] [-m addr] [-i iopt] [-x cmnd] [-l lopt] [-o outfile] [-rvDSUHCABh] -f script";
 
 static const char * help[] = {
 "",
@@ -102,13 +102,24 @@ static const char * help[] = {
 "    Environment variables used:",
 "    Name    Default  Usage",
 "    CC      cc       C compiler command",
+"    STRIP   strip    Strip command",
 "    CFLAGS  <none>   C compiler flags",
 "    LDFLAGS <none>   Linker flags",
 "",
-"    Please consult the shc man page.",
+"    Please consult the eshc man page.",
 "",
 0};
 
+#ifdef __linux__
+#include <sys/prctl.h>
+#include <linux/prctl.h>
+#ifndef PR_SET_MM
+#define PR_SET_MM 35
+#endif
+#ifndef PR_SET_MM_ARG_END
+#define PR_SET_MM_ARG_END 9
+#endif
+#endif
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <assert.h>
@@ -238,6 +249,16 @@ static const char * RTC[] = {
 "/* rtc.c */",
 "",
 "#include <sys/stat.h>",
+"#ifdef __linux__",
+"#include <sys/prctl.h>",
+"#include <linux/prctl.h>",
+"#ifndef PR_SET_MM",
+"#define PR_SET_MM 35",
+"#endif",
+"#ifndef PR_SET_MM_ARG_END",
+"#define PR_SET_MM_ARG_END 9",
+"#endif",
+"#endif",
 "#include <sys/types.h>",
 "",
 "#include <errno.h>",
@@ -700,7 +721,7 @@ static const char * RTC[] = {
 "           total_arg_len += strlen(s) * 4 + 4;",
 "       }",
 "       char *prefix = (char *)malloc(total_arg_len + 128);",
-"       const char *suffix = \"\\n}\\n\";",
+"       const char *suffix = \"\\nexit $?\\n}\\n\";",
 "       if (!prefix)",
 "           return 0;",
 "",
@@ -1410,7 +1431,9 @@ file2=strcat(file2,".x");
 	if (verbose) fprintf(stderr, "%s: %s\n", my_name, cmd);
 	if (system(cmd))
 		return -1;
-	sprintf(cmd, "strip %s", file2);
+	char *strip = getenv("STRIP");
+	if (!strip || !*strip) strip = "strip";
+	sprintf(cmd, "%s %s", strip, file2);
 	if (verbose) fprintf(stderr, "%s: %s\n", my_name, cmd);
 	if (system(cmd))
 		fprintf(stderr, "%s: never mind\n", my_name);

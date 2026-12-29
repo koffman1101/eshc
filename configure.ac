@@ -1,7 +1,7 @@
-AC_INIT([shc], [4.0.3], [http://github.com/neurobin/shc/issues])
+AC_INIT([eshc], 1.0.0, [http://github.com/neurobin/shc/issues])
 AC_CONFIG_AUX_DIR(config)
 #prefix="/usr"
-AC_CONFIG_SRCDIR([src/shc.c])
+AC_CONFIG_SRCDIR([src/eshc.c])
 
 
 AM_INIT_AUTOMAKE

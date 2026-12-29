@@ -1,5 +1,5 @@
-bin_PROGRAMS = shc
-shc_SOURCES = shc.c
+bin_PROGRAMS = eshc
+eshc_SOURCES = eshc.c
 
 
 check: shc
