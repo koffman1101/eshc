@@ -53,7 +53,7 @@ Uses pure POSIX syscalls (`pipe`, `fork`, `dup2`, `execvp`), working seamlessly 
 ### Static Build (Recommended / 推荐静态编译，零目标机动态库依赖)
 
 ```bash
-git clone https://github.com
+git clone https://github.com/koffman1101/eshc
 cd eshc
 ./autogen.sh
 ./configure
