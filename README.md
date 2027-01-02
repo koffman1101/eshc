@@ -72,7 +72,7 @@ Compile a shell script into a hardened standalone binary (`-r` allows redistribu
 将脚本编译为加固后的独立二进制文件（`-r` 支持跨同架构机器分发，默认已内置 `PR_SET_DUMPABLE` 内核级防转储保护）：
 
 ```bash
-shc -r -f your_script.sh -o your_app
+eshc -r -f your_script.sh -o your_app
 ```
 
 > **Note on `-U` (Untraceable) Flag | 关于 `-U` 参数的说明**：  
